@@ -1,1 +1,746 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עש הדונג - פרויקט מדעים</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --accent: #16a34a;
+            --accent-hover: #15803d;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        nav button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        nav button:hover:not(.active) {
+            background: #f1f5f9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .intro-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .intro-box h1 {
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .intro-box p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .fact-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .fact-card h3 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .fact-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: right;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            padding: 16px 20px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+
+        .faq-answer {
+            display: none;
+            color: var(--text-muted);
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            background: #fcfcfd;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .bottom-nav {
+            margin-top: 35px;
+            padding: 24px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn-main {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            background: var(--accent-hover);
+        }
+
+        .quiz-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: var(--accent);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 4px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+            padding: 14px 18px;
+            border-radius: 6px;
+            text-align: right;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        .option-btn.correct {
+            background: #dcfce7;
+            border-color: var(--accent);
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .next-btn {
+            display: none;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .score-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 15px 0;
+        }
+
+        .save-status {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">עש הדונג</div>
+    <nav>
+        <button id="nav-info" class="active" onclick="switchPage('info')">מידע ועובדות</button>
+        <button id="nav-quiz" onclick="switchPage('quiz')">חידון</button>
+    </nav>
+</header>
+
+<div class="container">
+    <div id="page-info" class="page active">
+        <div class="intro-box">
+            <h1>עש הדונג - הזחל שמסוגל לאכול פלסטיק</h1>
+            <p>שקית ניילון רגילה לוקחת מאות שנים להתפרק בטבע וגורמת לזיהום סביבתי גדול. בשנים האחרונות מדענים גילו שזחלים של עש הדונג (Galleria mellonella) מסוגלים לאכול ולפרק פלסטיק תוך כמה שעות.</p>
+        </div>
+
+        <h2>עובדות מעניינות</h2>
+        <div class="facts-grid">
+            <div class="fact-card">
+                <h3>1. גילוי מקרי לגמרי</h3>
+                <p>בשנת 2017 מדענית ספרדייה בשם פדריקה ברטוקיני ניקתה כוורת דבורים, שמה את הזחלים בשקית ניילון ואחרי כשעה ראתה שהשקית מלאה בחורים.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>2. אנזימים ברוק</h3>
+                <p>לזחלי עש הדונג יש ברוק אנזימים מיוחדים שמפרקים פוליאתילן (החומר שממנו עשויות שקיות ניילון) במהירות ובטמפרטורת החדר.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>3. למה דווקא פלסטיק?</h3>
+                <p>בטבע עש הדונג חי בכוורות ואוכל שעוות דבורים (דונג). המבנה הכימי של שעווה דומה מאוד לפלסטיק, ולכן מערכת העיכול שלו יודעת לפרק את שניהם.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>4. קצב האכילה</h3>
+                <p>100 זחלים של עש הדונג מסוגלים לאכול בערך 92 מיליגרם של פלסטיק תוך 12 שעות. בטבע תהליך כזה לוקח עשרות ומאות שנים.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>5. רק הזחלים אוכלים</h3>
+                <p>אחרי שלב הזחל הוא הופך לגולם ובסוף לעש אפור-חום. העש הבוגר עצמו לא אוכל כלום במהלך חייו — רק הזחלים אוכלים פלסטיק.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>6. שימוש במעבדה</h3>
+                <p>במקום לשחרר מיליוני זחלים בטבע, החוקרים מנסים לייצר במעבדה את האנזים מהרוק שלהם כדי לפרק פסולת פלסטיק בצורה מבוקרת.</p>
+            </div>
+        </div>
+
+        <h2>שאלות נפוצות</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>האם הזחל מת כשהוא אוכל פלסטיק?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    לא. האנזימים ברוק ובמערכת העיכול שלו מפרקים את הפלסטיק לחומרים פשוטים יותר כמו אתילן גליקול, והזחל ממשיך לחיות ולהתפתח כרגיל.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>למה לא משחררים אותם במזבלות כדי שיחסלו את הפלסטיק?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    עש הדונג נחשב למזיק קשה לכוורות דבורים. אם ישחררו כמות גדולה שלו בטבע, הוא יפגע בדבורים שמייצרות דבש ומאביקות צמחים.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>איפה עש הדונג חי?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    הוא נפוץ כמעט בכל העולם, כולל בישראל. מגדלי דבורים מכירים אותו טוב כי הוא נכנס לכוורות ופוגע בחלות הדבש.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>איך זה יעזור בעתיד?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    חוקרים עובדים על פיתוח נוזלים או תרסיסים שמכילים את האנזימים האלה, כך שיהיה אפשר לפרק פסולת פלסטיק במפעלי מיחזור בלי לשרוף אותה ולזהם את האוויר.
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div>
+                <strong>סיימתם לקרוא?</strong>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">אפשר לעבור לחידון ולבדוק כמה זכרתם.</p>
+            </div>
+            <button class="btn-main" onclick="switchPage('quiz')">מעבר לחידון</button>
+        </div>
+    </div>
+
+    <div id="page-quiz" class="page">
+        <div class="quiz-box">
+            <div id="start-screen" class="start-screen">
+                <h2>לפני שמתחילים</h2>
+                <p style="color: var(--text-muted);">הכניסו את השם שלכם כדי שנוכל לשמור את התוצאה בסוף החידון:</p>
+                <input type="text" id="student-name" class="name-input" placeholder="שם מלא...">
+                <div id="name-error" class="error-msg">נא להזין שם לפני תחילת החידון.</div>
+                <button class="btn-main" onclick="validateAndStart()">התחל חידון</button>
+            </div>
+
+            <div id="quiz-game" style="display: none;">
+                <div class="quiz-header">
+                    <span id="question-counter">שאלה 1 מתוך 7</span>
+                    <span id="score-display">ניקוד: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div id="question-text" class="question-text"></div>
+                <div id="options-list" class="options-list"></div>
+                <div id="feedback" class="feedback"></div>
+                <button id="next-btn" class="btn-main next-btn" onclick="nextQuestion()">לשאלה הבאה</button>
+            </div>
+
+            <div id="result-screen" class="result-screen">
+                <h2>תוצאות החידון של <span id="display-name"></span></h2>
+                <div class="score-text" id="final-score">0 / 7</div>
+                <p id="result-message" style="color: var(--text-muted); margin-bottom: 10px;"></p>
+                <p id="save-status" class="save-status">שולח תוצאה...</p>
+                <button class="btn-main" onclick="resetToStart()">שחק שוב</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    פרויקט בית ספר - עש הדונג (Galleria mellonella)
+</footer>
+
+<script>
+    const TELEGRAM_BOT_TOKEN = "9213684933:AAGsFihaBoiw4cYTDBmKKE2faShfh_TK0co";
+    const TELEGRAM_CHAT_ID = "8965742799";
+
+    const quizData = [
+        {
+            question: "איך גילו שעש הדונג מסוגל לאכול פלסטיק?",
+            options: [
+                "בניסוי מתוכנן של סוכנות החלל",
+                "במקרה, כשמדענית שמה זחלים בשקית ניילון והם עשו בה חורים",
+                "דייגים ראו שהזחלים אוכלים רשתות דיג",
+                "חוקרים האכילו אותן בבקבוקי פלסטיק קשיח"
+            ],
+            correct: 1,
+            explanation: "נכון. פדריקה ברטוקיני שמה את הזחלים בשקית ניילון בזמן שניקתה כוורת."
+        },
+        {
+            question: "מה עש הדונג אוכל בטבע בדרך כלל?",
+            options: [
+                "עלים של עצים",
+                "אדמה",
+                "שעוות דבורים (דונג) בתוך כוורות",
+                "פלסטיק שנזרק ביערות"
+            ],
+            correct: 2,
+            explanation: "נכון. המבנה הכימי של שעוות דבורים דומה לפוליאתילן."
+        },
+        {
+            question: "מה בגוף של הזחל מפרק את הפלסטיק?",
+            options: [
+                "השיניים שלו",
+                "האנזימים שנמצאים ברוק שלו",
+                "הרגליים הקדמיות",
+                "הכנפיים של העש הבוגר"
+            ],
+            correct: 1,
+            explanation: "נכון. האנזימים ברוק מפרקים את הקשרים הכימיים של הפלסטיק."
+        },
+        {
+            question: "למה מדענים לא משחררים מיליארדי זחלי עש הדונג במזבלות?",
+            options: [
+                "כי הם מסוכנים לבני אדם",
+                "כי הם יהפכו לעשים ויפגעו בכוורות של דבורים",
+                "כי הם לא שורדים בחוץ",
+                "כי הם אוכלים רק מתכת"
+            ],
+            correct: 1,
+            explanation: "נכון. שחרור המוני שלהם יפגע באוכלוסיית הדבורים."
+        },
+        {
+            question: "באיזה שלב בחיים עש הדונג אוכל פלסטיק?",
+            options: [
+                "רק כשהוא זחל",
+                "רק כשהוא עש בוגר",
+                "כשהוא בתוך הגולם",
+                "בכל שלבי החיים"
+            ],
+            correct: 0,
+            explanation: "נכון. העש הבוגר לא אוכל בכלל, רק הזחלים אוכלים."
+        },
+        {
+            question: "איך מתכננים להשתמש בגילוי הזה בעתיד?",
+            options: [
+                "למכור זחלים לכל בית",
+                "לייצר במעבדה את האנזימים מהרוק ולפרק איתם פסולת",
+                "להחליף את משאיות הזבל בזחלים",
+                "לייצר אריזות מזון מזחלים"
+            ],
+            correct: 1,
+            explanation: "נכון. ייצור האנזים במעבדה מאפשר לפרק פלסטיק בלי לסכן דבורים."
+        },
+        {
+            question: "איזה סוג פלסטיק זחלי עש הדונג מפרקים?",
+            options: [
+                "זכוכית",
+                "פוליאתילן (שקיות ניילון ואריזות רכות)",
+                "גומי של צמיגים",
+                "מתכת"
+            ],
+            correct: 1,
+            explanation: "נכון. פוליאתילן הוא החומר הנפוץ ביותר בשקיות ניילון."
+        }
+    ];
+
+    let studentName = "";
+    let availableQuestions = [];
+    let currentQuestion = null;
+    let questionIndex = 0;
+    let score = 0;
+    const totalQuestions = quizData.length;
+
+    function switchPage(pageName) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+
+        document.getElementById('page-' + pageName).classList.add('active');
+        document.getElementById('nav-' + pageName).classList.add('active');
+
+        if (pageName === 'quiz') {
+            resetToStart();
+        }
+        window.scrollTo(0, 0);
+    }
+
+    function toggleFaq(button) {
+        const item = button.parentElement;
+        const symbol = button.querySelector('span:last-child');
+        item.classList.toggle('open');
+        symbol.innerText = item.classList.contains('open') ? '-' : '+';
+    }
+
+    function resetToStart() {
+        document.getElementById('start-screen').style.display = 'flex';
+        document.getElementById('quiz-game').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('name-error').style.display = 'none';
+    }
+
+    function validateAndStart() {
+        const input = document.getElementById('student-name').value.trim();
+        if (!input) {
+            document.getElementById('name-error').style.display = 'block';
+            return;
+        }
+        studentName = input;
+        document.getElementById('name-error').style.display = 'none';
+        document.getElementById('start-screen').style.display = 'none';
+        startQuiz();
+    }
+
+    function startQuiz() {
+        availableQuestions = [...quizData];
+        for (let i = availableQuestions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [availableQuestions[i], availableQuestions[j]] = [availableQuestions[j], availableQuestions[i]];
+        }
+
+        questionIndex = 0;
+        score = 0;
+        document.getElementById('quiz-game').style.display = 'block';
+        document.getElementById('result-screen').style.display = 'none';
+        loadNextQuestion();
+    }
+
+    function loadNextQuestion() {
+        const feedbackEl = document.getElementById('feedback');
+        const nextBtn = document.getElementById('next-btn');
+        feedbackEl.style.display = 'none';
+        nextBtn.style.display = 'none';
+
+        currentQuestion = availableQuestions.pop();
+        questionIndex++;
+
+        document.getElementById('question-counter').innerText = `שאלה ${questionIndex} מתוך ${totalQuestions}`;
+        document.getElementById('score-display').innerText = `ניקוד: ${score}`;
+        document.getElementById('progress-fill').style.width = `${((questionIndex - 1) / totalQuestions) * 100}%`;
+        document.getElementById('question-text').innerText = currentQuestion.question;
+
+        const optionsList = document.getElementById('options-list');
+        optionsList.innerHTML = '';
+
+        currentQuestion.options.forEach((optionText, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = optionText;
+            btn.onclick = () => checkAnswer(index, btn);
+            optionsList.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, selectedBtn) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => btn.disabled = true);
+
+        const feedbackEl = document.getElementById('feedback');
+        feedbackEl.style.display = 'block';
+
+        if (selectedIndex === currentQuestion.correct) {
+            selectedBtn.classList.add('correct');
+            score++;
+            document.getElementById('score-display').innerText = `ניקוד: ${score}`;
+            feedbackEl.style.background = '#dcfce7';
+            feedbackEl.style.color = '#14532d';
+            feedbackEl.innerText = currentQuestion.explanation;
+        } else {
+            selectedBtn.classList.add('wrong');
+            buttons[currentQuestion.correct].classList.add('correct');
+            feedbackEl.style.background = '#fee2e2';
+            feedbackEl.style.color = '#7f1d1d';
+            feedbackEl.innerText = 'טעות. ' + currentQuestion.explanation;
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = availableQuestions.length > 0 ? 'לשאלה הבאה' : 'סיום החידון';
+    }
+
+    function nextQuestion() {
+        if (availableQuestions.length > 0) {
+            loadNextQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-game').style.display = 'none';
+        const resultScreen = document.getElementById('result-screen');
+        resultScreen.style.display = 'block';
+
+        document.getElementById('display-name').innerText = studentName;
+        document.getElementById('final-score').innerText = `${score} / ${totalQuestions}`;
+        const msg = document.getElementById('result-message');
+
+        if (score === totalQuestions) {
+            msg.innerText = "כל הכבוד, ענית נכון על כל השאלות.";
+        } else if (score >= 5) {
+            msg.innerText = "תוצאה טובה מאוד.";
+        } else {
+            msg.innerText = "כדאי לחזור לעמוד המידע, לקרוא שוב ולנסות פעם נוספת.";
+        }
+
+        sendResultsToTelegram();
+    }
+
+    function sendResultsToTelegram() {
+        const statusEl = document.getElementById('save-status');
+        statusEl.innerText = "שולח תוצאה...";
+
+        const messageText = `תוצאה חדשה בחידון עש הדונג:\nשם: ${studentName}\nציון: ${score} מתוך ${totalQuestions}`;
+        const url = "https://api." + "telegram.org/bot" + "9213684933:AAGsFihaBoiw4cYTDBmKKE2faShfh_TK0co" + "/sendMessage";
+
+
+        fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                chat_id: TELEGRAM_CHAT_ID,
+                text: messageText
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.ok) {
+                statusEl.innerText = "התוצאה נשלחה בהצלחה.";
+                statusEl.style.color = "#16a34a";
+            } else {
+                statusEl.innerText = "שגיאה בשליחת התוצאה.";
+                statusEl.style.color = "#dc2626";
+            }
+        })
+        .catch(() => {
+            statusEl.innerText = "שגיאה בחיבור לרשת.";
+            statusEl.style.color = "#dc2626";
+        });
+    }
+</script>
+
+</body>
+</html>
 
